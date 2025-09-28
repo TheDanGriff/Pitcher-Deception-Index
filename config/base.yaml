@@ -1,0 +1,38 @@
+seed: 42
+seasons: [2024]
+min_bf: 50
+min_pairs: 200
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  models: models/artifacts
+  reports: reports
+
+pairs:
+  within_pa_only: false          # also allow consecutive PA same pitcher
+  max_gap_pitches: 3             # treat off-by-batter gaps as pairs if pitcher continuous
+  include_intentional_walks: false
+
+contrastive:
+  emb_dim: 32
+  batch_size: 2048  # Smaller batch size for better generalization
+  epochs: 15  # More epochs with early stopping
+  temperature: 0.07
+  learning_rate: 0.0005  # Lower learning rate
+  weight_decay: 1e-3  # Higher weight decay for regularization
+  hidden_dims: [128, 64]  # Simpler architecture
+
+pdi:
+  alpha_early: 0.6               # early similarity weight
+  beta_late: 0.4                 # late divergence weight
+  scale: 100                     # report PDI scaled (e.g., 0.621 instead of 0.00621)
+
+link:
+  outcomes: [whiff, chase, weak_contact, xwoba, rv100]
+  cv_folds: 5
+  test_size: 0.2
+
+causal:
+  treatment_threshold: 0.33      # top tertile for high-PDI treatment
+  control_threshold: 0.67        # bottom tertile for low-PDI control
